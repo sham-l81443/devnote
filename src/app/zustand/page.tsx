@@ -86,40 +86,6 @@ function TodoApp() {
   );
 }`;
 
-  const advancedStoreExample = `import { create } from 'zustand';
-import { devtools, persist } from 'zustand/middleware';
-
-const useAdvancedStore = create(
-  devtools(
-    persist(
-      (set, get) => ({
-        // State
-        user: null,
-        theme: 'dark',
-        settings: {
-          notifications: true,
-          language: 'en'
-        },
-        
-        // Actions
-        setUser: (user) => set({ user }),
-        toggleTheme: () => set((state) => ({ 
-          theme: state.theme === 'dark' ? 'light' : 'dark' 
-        })),
-        updateSettings: (newSettings) => set((state) => ({
-          settings: { ...state.settings, ...newSettings }
-        })),
-        
-        // Async actions
-        fetchUser: async (id) => {
-          const user = await fetch(\`/api/users/\${id}\`).then(r => r.json());
-          set({ user });
-        }
-      }),
-      { name: 'app-storage' } // persist to localStorage
-    )
-  )
-);`;
 
   const immerStoreExample = `import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
@@ -695,7 +661,7 @@ test('should handle async actions', async () => {
                     <div>
                       <h4 className="text-blue-300 font-semibold mb-2">Why Use Immer with Zustand?</h4>
                       <ul className="text-blue-100 text-sm space-y-1">
-                        <li>• Write mutable-style code that's actually immutable</li>
+                        <li>• Write mutable-style code that&apos;s actually immutable</li>
                         <li>• No more spread operators for nested updates</li>
                         <li>• Better performance with structural sharing</li>
                         <li>• Cleaner, more readable state updates</li>
@@ -790,7 +756,7 @@ updateUserProfile: (updates) => set((state) => {
 
                 <div className="space-y-4">
                   <div className="bg-red-900/20 border border-red-700 rounded-lg p-4">
-                    <h4 className="text-red-300 font-semibold mb-2">❌ Don't Mutate State Directly</h4>
+                    <h4 className="text-red-300 font-semibold mb-2">❌ Don&apos;t Mutate State Directly</h4>
                     <CodeCard
                       code={`// ❌ Wrong - direct mutation
 const updateUser = (newData) => {
